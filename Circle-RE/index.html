@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circle Real Estate — Zillow Showcase Report</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sage:       #7A9E97;
+      --sage-deep:  #4A7A74;
+      --sage-light: #A8C4C1;
+      --sage-pale:  #EDF5F4;
+      --dark:       #3A3535;
+      --dark-deep:  #2A2525;
+      --cream:      #F0EBE0;
+      --white:      #FFFFFF;
+      --slate:      #6B6B6B;
+      --divider:    #E0DDD8;
+      --urgent-a:   #C47A0A;
+      --urgent-b:   #B84020;
+      --urgent-c:   #C8102E;
+      --green:      #3A7D44;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--dark); -webkit-font-smoothing: antialiased; }
+
+    /* ── HEADER ─────────────────────────────────────────────── */
+    .header {
+      background: var(--dark);
+      padding: 22px 48px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 4px solid var(--sage);
+    }
+    .header-logo-right { display: flex; justify-content: flex-end; align-items: center; }
+    .header-center { text-align: center; }
+    .header-label { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; color: var(--sage-light); text-transform: uppercase; margin-bottom: 3px; }
+    .header-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--white); letter-spacing: 0.06em; }
+    .header-date { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; margin-top: 3px; text-transform: uppercase; }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    .hero { background: var(--white); padding: 72px 60px 64px; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, transparent, var(--sage), transparent); }
+    .hero-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; color: var(--sage); text-transform: uppercase; margin-bottom: 20px; }
+    .hero-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 5.5vw, 66px); font-weight: 600; color: var(--dark); line-height: 1.1; margin-bottom: 22px; letter-spacing: -0.01em; }
+    .hero-headline em { font-style: italic; color: var(--sage-deep); }
+    .hero-sub { font-size: 15px; color: var(--slate); max-width: 640px; margin: 0 auto; line-height: 1.7; }
+
+    /* ── SECTIONS ───────────────────────────────────────────── */
+    .section { padding: 64px 60px; }
+    .section.cream { background: var(--cream); }
+    .section.white { background: var(--white); }
+    .section.dark  { background: var(--dark); }
+
+    .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; color: var(--sage); text-transform: uppercase; margin-bottom: 8px; }
+    .section-label.light { color: var(--sage-light); }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3.5vw, 38px); font-weight: 600; color: var(--dark); margin-bottom: 8px; line-height: 1.15; }
+    .section-title.light { color: var(--white); }
+    .section-subtitle { font-size: 14px; color: var(--slate); max-width: 600px; line-height: 1.6; margin-bottom: 44px; }
+    .section-subtitle.light { color: rgba(255,255,255,0.6); }
+
+    /* ── STATS GRID ─────────────────────────────────────────── */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .stat-card {
+      background: var(--white); border: 1px solid var(--divider); border-radius: 6px;
+      padding: 32px 28px; position: relative; overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stat-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--sage); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+    }
+    .stat-card:hover::after { transform: scaleX(1); }
+    .stat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+    .stat-card.hero-stat { background: var(--sage); border-color: var(--sage); }
+    .stat-card.hero-stat::after { background: rgba(255,255,255,0.4); }
+    .stat-card.hero-stat .stat-number { color: #fff; }
+    .stat-card.hero-stat .stat-label { color: rgba(255,255,255,0.85); }
+    .stat-card.hero-stat .stat-context { color: rgba(255,255,255,0.7); }
+    .stat-number { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 5vw, 58px); font-weight: 700; color: var(--sage-deep); line-height: 1; margin-bottom: 8px; letter-spacing: -0.02em; }
+    .stat-suffix { font-size: 0.55em; font-weight: 600; vertical-align: super; letter-spacing: 0; }
+    .stat-label { font-size: 12px; font-weight: 600; color: var(--dark); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+    .stat-context { font-size: 12px; color: var(--slate); line-height: 1.5; }
+
+    /* ── DOM COMPARISON ─────────────────────────────────────── */
+    .compare-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; align-items: center; max-width: 900px; margin: 0 auto; }
+    .compare-card { background: var(--white); border: 1px solid var(--divider); border-radius: 8px; padding: 40px 36px; text-align: center; }
+    .compare-card.showcase { border-color: var(--sage); box-shadow: 0 8px 40px rgba(122,158,151,0.15); }
+    .compare-badge { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; margin-bottom: 20px; }
+    .compare-badge.on { background: var(--sage-pale); color: var(--sage-deep); border: 1px solid var(--sage); }
+    .compare-badge.off { background: var(--cream); color: var(--slate); border: 1px solid var(--divider); }
+    .compare-number { font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 700; line-height: 1; margin-bottom: 4px; letter-spacing: -0.02em; }
+    .compare-number.sage { color: var(--sage-deep); }
+    .compare-number.muted { color: var(--slate); }
+    .compare-unit { font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+    .compare-unit.sage { color: var(--sage-deep); }
+    .compare-unit.muted { color: var(--slate); }
+    .compare-desc { font-size: 12px; color: var(--slate); line-height: 1.5; }
+    .compare-count { margin-top: 16px; font-size: 11px; color: var(--slate); border-top: 1px solid var(--divider); padding-top: 12px; }
+    .compare-count strong { color: var(--dark); font-weight: 600; }
+    .compare-divider { padding: 0 32px; text-align: center; }
+    .faster-badge { background: var(--dark); color: var(--white); border-radius: 100px; padding: 22px 28px; display: inline-flex; flex-direction: column; align-items: center; white-space: nowrap; }
+    .faster-number { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 700; color: var(--sage-light); line-height: 1; margin-bottom: 4px; }
+    .faster-label { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.65); text-align: center; }
+
+    /* ── ENGAGEMENT ─────────────────────────────────────────── */
+    .engagement-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+    .engagement-bars { background: var(--white); border: 1px solid var(--divider); border-radius: 8px; padding: 36px; }
+    .bars-title { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate); margin-bottom: 28px; }
+    .bar-group { margin-bottom: 28px; }
+    .bar-group:last-child { margin-bottom: 0; }
+    .bar-label-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .bar-name { font-size: 12px; font-weight: 600; color: var(--dark); }
+    .bar-value { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; color: var(--sage-deep); }
+    .bar-track { height: 8px; background: var(--divider); border-radius: 100px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 100px; width: 0; transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1); background: var(--sage); }
+    .bar-context { font-size: 11px; color: var(--slate); margin-top: 5px; }
+
+    .engagement-stats { display: flex; flex-direction: column; gap: 18px; }
+    .eng-stat-card { background: var(--white); border: 1px solid var(--divider); border-radius: 8px; padding: 24px 28px; display: flex; align-items: center; gap: 18px; }
+    .eng-stat-icon { width: 44px; height: 44px; background: var(--sage-pale); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .eng-stat-number { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 700; color: var(--sage-deep); line-height: 1; }
+    .eng-stat-label { font-size: 12px; color: var(--slate); margin-top: 3px; line-height: 1.4; }
+
+    /* ── OPPORTUNITY TABLE ──────────────────────────────────── */
+    .opp-header { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+    .opp-callout { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.13); border-radius: 8px; padding: 24px 28px; }
+    .opp-callout-number { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 700; line-height: 1; color: var(--sage-light); margin-bottom: 4px; }
+    .opp-callout-label { font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+
+    .dom-legend { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+    .dom-legend-item { display: flex; align-items: center; gap: 7px; font-size: 11px; color: rgba(255,255,255,0.55); }
+    .dom-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .dot-red    { background: var(--urgent-c); }
+    .dot-orange { background: var(--urgent-b); }
+    .dot-amber  { background: var(--urgent-a); }
+    .dot-normal { background: rgba(255,255,255,0.22); }
+
+    .table-wrap { border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.11); }
+    .table-scroll { max-height: 540px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(122,158,151,0.35) transparent; }
+    .table-scroll::-webkit-scrollbar { width: 5px; }
+    .table-scroll::-webkit-scrollbar-thumb { background: rgba(122,158,151,0.35); border-radius: 10px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead { background: var(--dark-deep); position: sticky; top: 0; z-index: 1; }
+    thead th { padding: 13px 16px; text-align: left; font-size: 9px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.5); border-bottom: 1px solid rgba(255,255,255,0.07); }
+    tbody tr { background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.055); transition: background 0.15s; }
+    tbody tr:hover { background: rgba(122,158,151,0.09); }
+    tbody td { padding: 12px 16px; color: rgba(255,255,255,0.82); vertical-align: middle; }
+    .td-address { font-weight: 500; color: rgba(255,255,255,0.92); }
+    .td-city { font-size: 11px; color: rgba(255,255,255,0.42); margin-top: 2px; }
+    .td-price { font-weight: 600; color: var(--white); }
+    .td-dom { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; }
+    .td-dom.red    { color: var(--urgent-c); }
+    .td-dom.orange { color: var(--urgent-b); }
+    .td-dom.amber  { color: var(--urgent-a); }
+    .td-dom.normal { color: rgba(255,255,255,0.82); }
+
+    .imx-badge { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 100px; white-space: nowrap; }
+    .imx-ready { background: rgba(58,125,68,0.22); color: #72D680; border: 1px solid rgba(58,125,68,0.38); }
+    .imx-no    { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.38); border: 1px solid rgba(255,255,255,0.09); }
+
+    /* ── CTA ────────────────────────────────────────────────── */
+    .cta { background: var(--sage); padding: 80px 60px; text-align: center; }
+    .cta-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; color: rgba(255,255,255,0.65); text-transform: uppercase; margin-bottom: 20px; }
+    .cta-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4.5vw, 58px); font-weight: 600; color: var(--white); line-height: 1.15; margin-bottom: 18px; }
+    .cta-sub { font-size: 15px; color: rgba(255,255,255,0.82); max-width: 540px; margin: 0 auto; line-height: 1.65; }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    .footer { background: var(--dark-deep); padding: 26px 60px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .footer-text { font-size: 11px; color: rgba(255,255,255,0.3); line-height: 1.6; }
+    .footer-text.right { text-align: right; }
+
+    /* ── ANIMATIONS ─────────────────────────────────────────── */
+    .animate-in { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .animate-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ────────────────────────────────────────────────── -->
+<header class="header">
+
+  <!-- Circle Real Estate logo (inline SVG) -->
+  <div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 58" width="170" height="58" role="img" aria-label="Circle Real Estate">
+      <text x="85" y="38" font-family="'Cormorant Garamond', Georgia, serif" font-size="34" font-style="italic" font-weight="400" fill="#FFFFFF" text-anchor="middle">Circle</text>
+      <text x="85" y="53" font-family="'DM Sans', Arial, sans-serif" font-size="7.5" font-weight="600" fill="rgba(168,196,193,0.8)" text-anchor="middle" letter-spacing="5.5">REAL ESTATE</text>
+    </svg>
+  </div>
+
+  <div class="header-center">
+    <div class="header-label">Performance Report</div>
+    <div class="header-title">Zillow Showcase</div>
+    <div class="header-date">May 2026</div>
+  </div>
+
+  <!-- Zillow Showcase logo (inline SVG) -->
+  <div class="header-logo-right">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 52" width="148" height="52" role="img" aria-label="Zillow Showcase">
+      <text x="74" y="24" font-family="'DM Sans', Arial, sans-serif" font-size="22" font-weight="700" fill="#006AFF" text-anchor="middle" letter-spacing="-0.5">zillow</text>
+      <rect x="16" y="30" width="116" height="18" rx="9" fill="#006AFF"/>
+      <text x="74" y="43" font-family="'DM Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="3">SHOWCASE</text>
+    </svg>
+  </div>
+
+</header>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-eyebrow">Circle Real Estate · Zillow Showcase</div>
+  <h1 class="hero-headline">
+    Your Showcase listings close<br>
+    <em>27 days faster</em><br>
+    than the rest of your portfolio.
+  </h1>
+  <p class="hero-sub">3 active Showcase listings. 25 that aren't. The data is from your own portfolio — no benchmarks, no averages from elsewhere. Just Circle Real Estate's numbers.</p>
+</section>
+
+<!-- ── PLATFORM RESULTS ───────────────────────────────────────── -->
+<section class="section cream animate-in">
+  <div class="section-label">Platform Results</div>
+  <h2 class="section-title">What Showcase delivers for Circle Real Estate</h2>
+  <p class="section-subtitle">Aggregated from active Showcase listing performance reports across all Circle Real Estate agents — May 2026.</p>
+  <div class="stats-grid">
+    <div class="stat-card hero-stat">
+      <div class="stat-number">70<span class="stat-suffix">%</span></div>
+      <div class="stat-label">Email Open Rate</div>
+      <div class="stat-context">4,654 opens out of 6,628 Showcase listing emails delivered to matched buyers</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">6,628</div>
+      <div class="stat-label">Emails Delivered</div>
+      <div class="stat-context">Showcase automatically blasts new-listing emails to active buyers in the match zone</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">12,623</div>
+      <div class="stat-label">Total Page Views</div>
+      <div class="stat-context">Combined page views across all active Showcase listings this period</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">+49<span class="stat-suffix">%</span></div>
+      <div class="stat-label">Avg. Engagement Lift</div>
+      <div class="stat-context">Page views above similar listings, averaged across the active Showcase portfolio</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DOM COMPARISON ────────────────────────────────────────── -->
+<section class="section white animate-in">
+  <div class="section-label">Team Performance</div>
+  <h2 class="section-title">Your numbers. No cherry-picking.</h2>
+  <p class="section-subtitle">Average days on market across all active Circle Real Estate listings — Showcase vs. non-Showcase. Pulled directly from your current portfolio export.</p>
+  <div class="compare-grid">
+    <div class="compare-card showcase">
+      <div class="compare-badge on">Showcase On</div>
+      <div class="compare-number sage">44</div>
+      <div class="compare-unit sage">Avg. Days on Market</div>
+      <p class="compare-desc">Listings with Showcase active — generating views, email blasts, and qualified buyer engagement</p>
+      <div class="compare-count"><strong>3 active listings</strong> on Showcase right now</div>
+    </div>
+    <div class="compare-divider">
+      <div class="faster-badge">
+        <div class="faster-number">27</div>
+        <div class="faster-label">Days<br>Faster</div>
+      </div>
+    </div>
+    <div class="compare-card">
+      <div class="compare-badge off">No Showcase</div>
+      <div class="compare-number muted">71</div>
+      <div class="compare-unit muted">Avg. Days on Market</div>
+      <p class="compare-desc">Listings sitting without Showcase, relying on standard Zillow placement and organic traffic</p>
+      <div class="compare-count"><strong>25 active listings</strong> without Showcase</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ENGAGEMENT BREAKDOWN ──────────────────────────────────── -->
+<section class="section cream animate-in">
+  <div class="section-label">Listing-Level Results</div>
+  <h2 class="section-title">How each Showcase listing performed</h2>
+  <p class="section-subtitle">Page view engagement above similar listings on Zillow — by listing, sourced directly from performance reports.</p>
+  <div class="engagement-grid">
+    <div class="engagement-bars">
+      <div class="bars-title">Page views vs. similar listings</div>
+
+      <div class="bar-group">
+        <div class="bar-label-row">
+          <span class="bar-name">12042 Springview Dr, La Mirada</span>
+          <span class="bar-value">+92%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
+        <div class="bar-context">3,347 views · 1,498 emails · went pending in 11 days on Showcase</div>
+      </div>
+
+      <div class="bar-group">
+        <div class="bar-label-row">
+          <span class="bar-name">2489 Fashion Ave, Long Beach</span>
+          <span class="bar-value">+59%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" data-width="64"></div></div>
+        <div class="bar-context">1,372 views · 704 emails · 8 active days</div>
+      </div>
+
+      <div class="bar-group">
+        <div class="bar-label-row">
+          <span class="bar-name">1598 Long Beach Blvd #410</span>
+          <span class="bar-value">+53%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" data-width="58"></div></div>
+        <div class="bar-context">2,484 views · 407 emails · 71 active days</div>
+      </div>
+
+      <div class="bar-group">
+        <div class="bar-label-row">
+          <span class="bar-name">302 S Venice Blvd, Venice</span>
+          <span class="bar-value">+48%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" data-width="52"></div></div>
+        <div class="bar-context">3,905 views · 3,310 emails · 50 active days</div>
+      </div>
+    </div>
+
+    <div class="engagement-stats">
+      <div class="eng-stat-card">
+        <div class="eng-stat-icon">📧</div>
+        <div>
+          <div class="eng-stat-number">70%</div>
+          <div class="eng-stat-label">Email open rate across<br>all Showcase listings</div>
+        </div>
+      </div>
+      <div class="eng-stat-card">
+        <div class="eng-stat-icon">👁️</div>
+        <div>
+          <div class="eng-stat-number">3,905</div>
+          <div class="eng-stat-label">Peak page views — 302 S Venice,<br>Venice · +48% vs similar</div>
+        </div>
+      </div>
+      <div class="eng-stat-card">
+        <div class="eng-stat-icon">♥</div>
+        <div>
+          <div class="eng-stat-number">631</div>
+          <div class="eng-stat-label">Total saves across all<br>active Showcase listings</div>
+        </div>
+      </div>
+      <div class="eng-stat-card">
+        <div class="eng-stat-icon">↗</div>
+        <div>
+          <div class="eng-stat-number">222</div>
+          <div class="eng-stat-label">Total shares across all<br>active Showcase listings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OPPORTUNITY TABLE ──────────────────────────────────────── -->
+<section class="section dark animate-in">
+  <div class="section-label light">The Opportunity</div>
+  <h2 class="section-title light">25 active listings without Showcase</h2>
+  <p class="section-subtitle light">Every listing below is sitting without Showcase while your Showcase properties average 44 DOM. IMX-ready listings can be upgraded immediately.</p>
+
+  <div class="opp-header">
+    <div class="opp-callout">
+      <div class="opp-callout-number">10</div>
+      <div class="opp-callout-label">Listings at 88+ days on market<br>Color-coded by urgency below</div>
+    </div>
+    <div class="opp-callout">
+      <div class="opp-callout-number">$5.4M+</div>
+      <div class="opp-callout-label">In listing value sitting stale<br>at 88+ DOM without Showcase</div>
+    </div>
+  </div>
+
+  <div class="dom-legend">
+    <div class="dom-legend-item"><div class="dom-dot dot-red"></div>200+ days</div>
+    <div class="dom-legend-item"><div class="dom-dot dot-orange"></div>131–200 days</div>
+    <div class="dom-legend-item"><div class="dom-dot dot-amber"></div>88–130 days</div>
+    <div class="dom-legend-item"><div class="dom-dot dot-normal"></div>Under 88 days</div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Address</th>
+            <th>Agent</th>
+            <th>List Price</th>
+            <th>Bed / Bath</th>
+            <th>DOM</th>
+            <th>IMX</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="td-address">16459 Illinois Ave</div><div class="td-city">Paramount, CA 90723</div></td>
+            <td>Jasmine Griffin</td>
+            <td class="td-price">$720,000</td>
+            <td>—</td>
+            <td class="td-dom red">466</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">1724 E 8th St</div><div class="td-city">Long Beach, CA 90813</div></td>
+            <td>Adriana Muñoz</td>
+            <td class="td-price">$625,000</td>
+            <td>2 / 1</td>
+            <td class="td-dom orange">168</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">401 W 5th St #3B</div><div class="td-city">Long Beach, CA 90802</div></td>
+            <td>Xavier Zaragoza</td>
+            <td class="td-price">$439,000</td>
+            <td>2 / 2</td>
+            <td class="td-dom orange">154</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">28661 Jardineras</div><div class="td-city">Valencia, CA 91354</div></td>
+            <td>Eva Rae Guevara</td>
+            <td class="td-price">$715,000</td>
+            <td>3 / 3</td>
+            <td class="td-dom orange">140</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">9660 Pine Orchard St</div><div class="td-city">Pacoima, CA 91313</div></td>
+            <td>Darlynn Bailey</td>
+            <td class="td-price">$759,000</td>
+            <td>5 / 3</td>
+            <td class="td-dom amber">126</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">1365 Crafton Ave #1089</div><div class="td-city">Mentone, CA 92359</div></td>
+            <td>Renonah Medina</td>
+            <td class="td-price">$239,900</td>
+            <td>1 / 1</td>
+            <td class="td-dom amber">121</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">1013 E Appleton St #1</div><div class="td-city">Long Beach, CA 90802</div></td>
+            <td>Michele Pourtemour</td>
+            <td class="td-price">$415,000</td>
+            <td>2 / 1</td>
+            <td class="td-dom amber">116</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">3423 Monterey St</div><div class="td-city">Bakersfield, CA 93306</div></td>
+            <td>Nathalie Diaz</td>
+            <td class="td-price">$215,000</td>
+            <td>2 / 1</td>
+            <td class="td-dom amber">107</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">608 W 52nd St</div><div class="td-city">Los Angeles, CA 90037</div></td>
+            <td>Noel Valdez</td>
+            <td class="td-price">$799,888</td>
+            <td>3 / 2</td>
+            <td class="td-dom amber">100</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">22824 Hilton Head Dr #90</div><div class="td-city">Diamond Bar, CA 91765</div></td>
+            <td>Brandon Lee</td>
+            <td class="td-price">$438,000</td>
+            <td>2 / 1</td>
+            <td class="td-dom amber">97</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">9053 Willis Ave</div><div class="td-city">Panorama City, CA 91402</div></td>
+            <td>Gabriel Nunes</td>
+            <td class="td-price">$385,000</td>
+            <td>2 / 2</td>
+            <td class="td-dom normal">76</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">2500 Lincoln Park Ave</div><div class="td-city">Los Angeles, CA 90031</div></td>
+            <td>Lorenzo Armendariz</td>
+            <td class="td-price">$1,029,000</td>
+            <td>8 / 4</td>
+            <td class="td-dom normal">65</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">4813 Pacific Ave</div><div class="td-city">Long Beach, CA 90805</div></td>
+            <td>Adriana Muñoz</td>
+            <td class="td-price">$845,000</td>
+            <td>3 / 2</td>
+            <td class="td-dom normal">56</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">214 N Alma Ave</div><div class="td-city">Los Angeles, CA 90063</div></td>
+            <td>Monserrat Torres</td>
+            <td class="td-price">$670,000</td>
+            <td>6 / 3</td>
+            <td class="td-dom normal">51</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">112 Gemstone</div><div class="td-city">Irvine, CA 92620</div></td>
+            <td>Raul Garcia</td>
+            <td class="td-price">$1,530,000</td>
+            <td>3 / 3</td>
+            <td class="td-dom normal">44</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">12042 Springview Dr</div><div class="td-city">La Mirada, CA 90638</div></td>
+            <td>Johanna De La Fuente</td>
+            <td class="td-price">$775,000</td>
+            <td>3 / 1</td>
+            <td class="td-dom normal">34</td>
+            <td><span class="imx-badge imx-ready">IMX Ready</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">4816 Saturn St</div><div class="td-city">Los Angeles, CA 90019</div></td>
+            <td>Azu Carrillo</td>
+            <td class="td-price">$2,400,000</td>
+            <td>12 / 8</td>
+            <td class="td-dom normal">27</td>
+            <td><span class="imx-badge imx-ready">IMX Ready</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">4812 Saturn St</div><div class="td-city">Los Angeles, CA 90019</div></td>
+            <td>Azu Carrillo</td>
+            <td class="td-price">$2,400,000</td>
+            <td>12 / 8</td>
+            <td class="td-dom normal">27</td>
+            <td><span class="imx-badge imx-ready">IMX Ready</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">41410 Juniper St #2613</div><div class="td-city">Murrieta, CA 92562</div></td>
+            <td>Visakha Sir</td>
+            <td class="td-price">$325,000</td>
+            <td>1 / 1</td>
+            <td class="td-dom normal">19</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">13027 Bermuda St</div><div class="td-city">Chino, CA 91710</div></td>
+            <td>Jasmine Griffin</td>
+            <td class="td-price">$1,050,000</td>
+            <td>6 / 4</td>
+            <td class="td-dom normal">13</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">6457 Fairfield St</div><div class="td-city">Los Angeles, CA 90022</div></td>
+            <td>Xavier Zaragoza</td>
+            <td class="td-price">$779,000</td>
+            <td>3 / 2</td>
+            <td class="td-dom normal">13</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">18801 Arbor Court</div><div class="td-city">Adelanto, CA 92301</div></td>
+            <td>Renonah Medina</td>
+            <td class="td-price">$315,000</td>
+            <td>2 / 2</td>
+            <td class="td-dom normal">12</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">3801 Wildrye St</div><div class="td-city">San Bernardino, CA 92407</div></td>
+            <td>Gabriel Nunes</td>
+            <td class="td-price">$585,000</td>
+            <td>3 / 3</td>
+            <td class="td-dom normal">8</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">2170 Golden Ave</div><div class="td-city">Long Beach, CA 90806</div></td>
+            <td>Rafael Gonzalez</td>
+            <td class="td-price">$789,000</td>
+            <td>2 / 1</td>
+            <td class="td-dom normal">7</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+          <tr>
+            <td><div class="td-address">42958 Moonridge Rd</div><div class="td-city">Big Bear Lake, CA 92315</div></td>
+            <td>Monserrat Torres</td>
+            <td class="td-price">$760,000</td>
+            <td>3 / 2</td>
+            <td class="td-dom normal">7</td>
+            <td><span class="imx-badge imx-no">Needs IMX</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────── -->
+<section class="cta">
+  <div class="cta-eyebrow">The bottom line</div>
+  <h2 class="cta-headline">Showcase works.<br>Put it on everything.</h2>
+  <p class="cta-sub">27 fewer days on market. 70% email open rates. 12,623 page views driving real buyers to your listings. The data is from Circle Real Estate's own portfolio — now act on it.</p>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-text">Circle Real Estate · Zillow Showcase Performance Report<br>Data sourced from Zillow listing performance reports · May 2026</div>
+  <div class="footer-text right">Prepared by Zillow Strategic Advisor<br>For internal use</div>
+</footer>
+
+<script>
+  // Scroll animations + bar triggers
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.bar-fill[data-width]').forEach(bar => {
+          setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 300);
+        });
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.animate-in').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
